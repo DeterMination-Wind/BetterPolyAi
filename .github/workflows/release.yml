@@ -28,12 +28,17 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
+      # The runner image already ships the Android SDK, but `android-actions/setup-android@v3`
+      # runs `sdkmanager tools`, a package the current cmdline-tools no longer publish (it fails
+      # with "Failed to find package 'tools'"). Drive the preinstalled sdkmanager directly.
       - name: Install Android build tools
+        shell: bash
         run: |
-          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          set -euo pipefail
+          SDKMANAGER="$(find "${ANDROID_HOME}/cmdline-tools" -maxdepth 3 -type f -name sdkmanager | sort | tail -n 1)"
+          echo "Using sdkmanager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
+          "$SDKMANAGER" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Resolve D8 path
         shell: bash
