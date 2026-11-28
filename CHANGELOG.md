@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.1.3
+### Commits
+- `
+904cf4` docs(README): add feedback contact note under title
+- `
+a1ed50` docs(README): use GitHub alert syntax for feedback note
+- `
+943e49` fix: 探测 X 端 BuilderAI 时不初始化 OverlayUI，并让发布包自带 classes.dex
+- `
+d32f19` ci: 用预装 sdkmanager 安装 Android build-tools，修复 Release 在 setup-android 处失败
+
 ## v0.1.2
 - ✨ 新增与 MindustryX BuilderAI 的互斥：检测到 X 端选中 BuilderAI 时自动让出单位控制（设置项「与X端PolyAi互斥」，默认开启）。
 - ⏸ 新增手动移动时暂停/恢复自主移动的状态与提示。
