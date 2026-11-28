@@ -35,8 +35,11 @@ final class MindustryXBuilderAiProbe {
         resolved = true;
 
         try {
-            overlayUiClass = resolveXClass(overlayUiClassName);
+            // Probe AuxiliaryTools first: a vanilla client has no such class, so the whole
+            // resolve fails before OverlayUI is even touched (its static initializer must not
+            // run on a client that only ships Neon's compat copy).
             auxiliaryToolsClass = resolveXClass(auxiliaryToolsClassName);
+            overlayUiClass = resolveXClass(overlayUiClassName);
             overlayWindowsField = findField(overlayUiClass, "windows");
             selectAiField = findField(auxiliaryToolsClass, "selectAI");
             available = selectAiField != null;
@@ -90,7 +93,9 @@ final class MindustryXBuilderAiProbe {
         try {
             return Class.forName(name, false, Vars.class.getClassLoader());
         } catch (ClassNotFoundException | LinkageError ignored) {
-            return Class.forName(name);
+            // initialize = false: never trigger OverlayUI's static initializer as a side
+            // effect of a failed probe.
+            return Class.forName(name, false, MindustryXBuilderAiProbe.class.getClassLoader());
         }
     }
 

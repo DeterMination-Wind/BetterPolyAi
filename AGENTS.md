@@ -28,9 +28,9 @@ src/main/resources/               mod.json 与 bundle*.properties（en/zh_CN/zh_
 ## 构建命令
 
 ```powershell
-gradle clean deploy     # 全量：zip + 桌面 jar + 安卓 jar，自动复制到 ..\构建\betterPolyAi\
+gradle clean deploy     # 全量：zip + 桌面 jar（均含 classes.dex）+ 安卓精简 jar，自动复制到 ..\构建\betterPolyAi\
 gradle compileJava      # 只编译检查
-gradle jarAndroid       # 单独出安卓包（触发 D8）
+gradle jarAndroid       # 单独出安卓精简包（resources + classes.dex）
 ```
 
 - 无 Gradle wrapper，用系统 Gradle；JDK 17 跑构建，字节码目标 Java 8（源码禁用 Java 8 以上语法）。
@@ -55,7 +55,7 @@ gradle jarAndroid       # 单独出安卓包（触发 D8）
 1. `gradle compileJava` 通过。
 2. 原版客户端：开关/快捷键、建造辅助、手动移动暂停/恢复、toast 文案正常（见 [testing.md](docs/testing.md) 手测清单）。
 3. MindustryX 客户端：选中 BuilderAI 时让出、取消后恢复。
-4. 安卓包含 `classes.dex` 可加载。
+4. 安卓包含 `classes.dex` 可加载（`jar` / `jarDesktop` 均已内置 dex）。
 5. 更新检查仅在独立形态运行，聚合形态无独立设置分类。
 
 ## 提交规范

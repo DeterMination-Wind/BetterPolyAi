@@ -19,9 +19,9 @@ gradle clean deploy
 gradle compileJava
 
 # 单独出某类产物（均会自动拷贝到构建目录）
-gradle jar          # betterPolyAi.zip（模组主产物）
-gradle jarDesktop   # betterPolyAi.jar（桌面 jar）
-gradle jarAndroid   # betterPolyAi-android.jar（含 classes.dex，触发 d8InputJar + dexAndroid）
+gradle jar          # betterPolyAi.zip（模组主产物，含 classes.dex）
+gradle jarDesktop   # betterPolyAi.jar（双端通用 jar，含 classes.dex）
+gradle jarAndroid   # betterPolyAi-android.jar（仅 resources + classes.dex 的安卓精简包，不发 Release）
 ```
 
 产物复制约定：`jar` / `jarDesktop` / `jarAndroid` 分别 `finalizedBy` 对应 Copy 任务，把产物按 `betterPolyAi-<version>*` 重命名到 `../构建/betterPolyAi/`，细节见 [release.md](release.md)。

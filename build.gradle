@@ -40,14 +40,23 @@ tasks.withType(JavaCompile).configureEach {
 
 jar {
     archiveFileName = "betterPolyAi.zip"
+    // Android loads mod code from classes.dex, so the installable zip carries it too.
+    dependsOn "dexAndroid"
+    from(layout.buildDirectory.dir("d8")) {
+        include "classes.dex"
+    }
 }
 
 tasks.register("jarDesktop", Jar) {
     group = "build"
     description = "Packages a desktop .jar artifact for distribution convenience."
     dependsOn tasks.named("classes")
+    dependsOn "dexAndroid"
     archiveFileName = "betterPolyAi.jar"
     from(sourceSets.main.output)
+    from(layout.buildDirectory.dir("d8")) {
+        include "classes.dex"
+    }
 }
 
 tasks.register("jarAndroid", Jar) {

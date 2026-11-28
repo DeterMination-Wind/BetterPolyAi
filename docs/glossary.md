@@ -39,7 +39,7 @@ Mindustry 的建造规划条目（方块、位置、旋转、是否拆除）。�
 聚合构建任务 = `jar` + `jarDesktop` + `jarAndroid`，并把三类产物按版本号重命名复制到 `../构建/betterPolyAi/`。`.zip` 是游戏内安装推荐产物。
 
 ### D8 / classes.dex
-把 Java 字节码转成安卓 `classes.dex` 的工具链。安卓端加载 Java 模组必须含 dex；桌面 jar 不含它，不能当作安卓产物分发。
+把 Java 字节码转成安卓 `classes.dex` 的工具链。安卓端加载 Java 模组必须含 dex；本仓库的 `jar` / `jarDesktop` / `jarAndroid` 都打进 `classes.dex`，不含它的 jar 不能当作安卓产物分发。
 
 ### bundle
 Mindustry 的 i18n 文件。本模组维护 `bundle.properties` / `bundle_zh_CN.properties` / `bundle_zh_TW.properties` 三份，key 以 `bpa.` 前缀命名。

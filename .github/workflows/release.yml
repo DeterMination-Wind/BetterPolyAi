@@ -211,7 +211,6 @@ jobs:
           mkdir -p dist
           cp build/libs/betterPolyAi.zip "dist/betterPolyAi-${version}.zip"
           cp build/libs/betterPolyAi.jar "dist/betterPolyAi-${version}.jar"
-          cp build/libs/betterPolyAi-android.jar "dist/betterPolyAi-${version}-android.jar"
 
       - name: Create GitHub Release
         if: steps.semver.outputs.release == 'true'
@@ -220,5 +219,5 @@ jobs:
           tag_name: ${{ steps.semver.outputs.version }}
           body_path: release-notes.md
           files: |
-            dist/*.zip
-            dist/*.jar
+            dist/betterPolyAi-${{ steps.semver.outputs.version }}.zip
+            dist/betterPolyAi-${{ steps.semver.outputs.version }}.jar

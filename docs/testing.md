@@ -27,4 +27,4 @@
    - 本地版本低于最新 Release 时弹窗（或 toast，取决于设置）；点 Ignore 后同版本不再提示；6 小时内不重复请求。
    - Neon 聚合形态下完全不触发，且不出现独立设置分类（设置并入 Neon 总页）。
 8. **安卓包**
-   - 安装 `jarAndroid` 产物可加载（验证 `classes.dex` 有效）。
+   - `jar`（`betterPolyAi.zip`）与 `jarDesktop`（`betterPolyAi.jar`）都含 `classes.dex`，安卓端安装任一即可加载。

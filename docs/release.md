@@ -17,11 +17,11 @@ BetterPolyAi 的发版由 CI 全自动完成：**推送到 main 的提交信息�
 
 | 任务 | 产物 | 复制到 `../构建/betterPolyAi/` |
 | --- | --- | --- |
-| `jar` | `build/libs/betterPolyAi.zip` | `betterPolyAi-<version>.zip`（**游戏内安装推荐产物**） |
-| `jarDesktop` | `build/libs/betterPolyAi.jar` | `betterPolyAi-<version>.jar`（桌面 jar） |
-| `jarAndroid` | `build/libs/betterPolyAi-android.jar` | `betterPolyAi-<version>-android.jar` |
+| `jar` | `build/libs/betterPolyAi.zip` | `betterPolyAi-<version>.zip`（含 `classes.dex`，安卓端推荐） |
+| `jarDesktop` | `build/libs/betterPolyAi.jar` | `betterPolyAi-<version>.jar`（双端通用，含 `classes.dex`） |
+| `jarAndroid` | `build/libs/betterPolyAi-android.jar` | `betterPolyAi-<version>-android.jar`（只有 resources + dex 的精简包，仅本地调试用） |
 
-`jarAndroid` 依赖 `d8InputJar` → `dexAndroid`（D8 `--min-api 14 --release`，`--lib android.jar` + 编译类路径）产出 `classes.dex`。
+`jar` / `jarDesktop` / `jarAndroid` 都依赖 `d8InputJar` → `dexAndroid`（D8 `--min-api 14 --release`，`--lib android.jar` + 编译类路径）产出 `classes.dex`。
 
 ## Release 资产安全规则
 
